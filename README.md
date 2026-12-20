@@ -26,6 +26,8 @@ For users, this should feel like visiting a page in the app. Once they subscribe
 
 We've set up this simple server with SQLite to store and query data. Feel free to switch this out for whichever database you prefer.
 
+The included feed keeps posts that match the purpose of your profile. Set `FEEDGEN_TOPICS` in `.env` to a comma-separated list of words or phrases from your profile's main purpose (for example, `gardening,native plants,seed saving`). Matching is case-insensitive and also checks post tags. It defaults to `alf` to preserve the starter feed's existing behavior.
+
 Next, you will need to do two things:
 
 1. Implement indexing logic in `src/subscription.ts`.
