@@ -17,6 +17,7 @@ const run = async () => {
       maybeStr(process.env.FEEDGEN_PUBLISHER_DID) ?? 'did:example:alice',
     subscriptionReconnectDelay:
       maybeInt(process.env.FEEDGEN_SUBSCRIPTION_RECONNECT_DELAY) ?? 3000,
+    feedTopics: parseTopics(process.env.FEEDGEN_TOPICS),
     hostname,
     serviceDid,
   })
@@ -36,6 +37,18 @@ const maybeInt = (val?: string) => {
   const int = parseInt(val, 10)
   if (isNaN(int)) return undefined
   return int
+}
+
+const parseTopics = (value?: string) => {
+  const topics = (value ?? 'alf')
+    .split(',')
+    .map((topic) => topic.trim())
+    .filter((topic) => /[\p{L}\p{N}]/u.test(topic))
+
+  if (topics.length === 0) {
+    throw new Error('FEEDGEN_TOPICS must contain at least one topic')
+  }
+  return topics
 }
 
 run()
